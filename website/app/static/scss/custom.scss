@@ -1,0 +1,57 @@
+@import "../bootstrap/scss/bootstrap";
+
+
+.nav-pills .nav-link.active.red , .nav-pills .show>.nav-link.red {
+    color: var(--bs-nav-pills-link-active-color);
+    background-color: #EA5545;
+}
+.nav-link.red {
+  color: #EA5545;
+}
+
+.nav-pills .nav-link.active.green , .nav-pills .show>.nav-link.green{
+    color: var(--bs-nav-pills-link-active-color);
+    background-color: #87BC45;
+}
+.nav-link.green{
+  color: #87BC45 ;
+}
+
+.nav-pills .nav-link.active.blue , .nav-pills .show>.nav-link.blue {
+    color: var(--bs-nav-pills-link-active-color);
+    background-color: #27AEEF;
+}
+.nav-link.blue {
+  color: #27AEEF;
+}
+
+.nav-pills .nav-link.active.yellow , .nav-pills .show>.nav-link.yellow {
+    color: var(--bs-nav-pills-link-active-color);
+    background-color: #EDE15B;
+}
+.nav-link.yellow {
+  color: #EDE15B;
+}
+
+.nav-pills .nav-link.active.orange , .nav-pills .show>.nav-link.orange {
+    color: var(--bs-nav-pills-link-active-color);
+    background-color: #EF9B20;
+}
+.nav-link.orange{
+  color: #EF9B20;
+}
+.nav-pills{
+  color: $black;
+}
+
+.nav-pills .nav-link.active , .nav-pills .show>.nav-link {
+    color: var(--bs-nav-pills-link-active-color);
+    background-color: $gray-800;
+}
+.nav-link {
+  color: $gray-800;
+}
+
+.nav-link:hover, .nav-link:focus {
+    color: $gray-600;
+}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mt-3">
+    <div class="col">
+        {% if (scenario == "test") %}
+        <p>Hola</p>
+
+        {% endif %}
+        S : {{scenario}}
+        <p class="lead">This article was classified as <span class="fw-bold">{{prediction}}</span>.
+            The system has highlighted the words that the system considered to for each of the potential classes. </p>
+        <ul class="nav nav-pills mb-3 mt-3" id="pills-tab" role="tablist"  data-bs-toggle="tooltip" data-bs-placement="top"
+        data-bs-title="This top tooltip is themed via CSS variables.">
+            {% for class_ in classes %}
+            <li class="nav-item" role="presentation">
+                <button class="nav-link {{class_.color_pill}} {{ 'active' if class_.active else '' }}" id="{{ class_.id_ }}-tab" data-bs-toggle="pill"
+                        data-bs-target="#{{ class_.id_ }}-tab-pane" type="button"
+                        role="tab" aria-controls="{{ class_.id_ }}-tab-pane" aria-selected="false"
+                        >{{class_.name}}
+                </button>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="tab-content">
+            {% for class_ in classes %}
+            <div class="tab-pane {{ 'active show' if class_.active else '' }}" id="{{ class_.id_ }}-tab-pane" role="tabpanel"
+                 aria-labelledby="{{ class_.id_ }}-tab" tabindex="0">
+                <p class="lead mt-4">According to the model, these words are the most important to label this document as <span class="fw-bold">{{class_.name}}.</span></p>
+                <h5 id="title-{{ class_.id_ }}-viz"></h5>
+                <p id="abstract-{{ class_.id_ }}-viz"></p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% block javascript %}
+<script>
+
+    let classes = {{ classes | tojson }}
+    let text = {{text | tojson }}
+    let featureImportances = {{feature_importances | tojson}}
+
+    classes.map((class_, i) => displayText(featureImportances['title']['tokens'], featureImportances['title']['attributions'][i], "title-" + class_.id_ + "-viz", class_.color,
+        "#A9A9A9"))
+
+    classes.map((class_, i) => displayText(featureImportances['abstract']['tokens'], featureImportances['abstract']['attributions'][i], "abstract-" + class_.id_ + "-viz", class_.color,
+        "#A9A9A9"))
+
+</script>
+
+{% endblock %}
+{% endblock content %}

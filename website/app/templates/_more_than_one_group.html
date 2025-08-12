@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mt-3">
+    <div class="col">
+        <p class="lead">This article was classified as <span class="fw-bold">{{prediction}}</span>.
+            During the classification process, the model considered different words to be important and grouped them.
+            By clicking in each button you can see the words for each group.
+
+        <ul class="nav nav-pills mb-3 mt-3" id="pills-tab" role="tablist"  data-bs-toggle="tooltip" data-bs-placement="top"
+        data-bs-title="This top tooltip is themed via CSS variables.">
+            {% for group in groups %}
+            <li class="nav-item" role="presentation">
+                <button class="nav-link {{prediction_color}}" id="{{ group.id_ }}-tab" data-bs-toggle="pill"
+                        data-bs-target="#{{ group.id_ }}-tab-pane" type="button"
+                        role="tab" aria-controls="{{ group.id_ }}-tab-pane" aria-selected="false"
+                        >{{group.name}}
+                </button>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="tab-content">
+
+            {% for group in groups %}
+            <div class="tab-pane" id="{{ group.id_ }}-tab-pane" role="tabpanel"
+                 aria-labelledby="{{ group.id_ }}-tab" tabindex="0">
+                <h5 id="title-{{ group.id_ }}-viz"></h5>
+                <p id="abstract-{{ group.id_ }}-viz"></p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% block javascript %}
+<script>
+
+    let groups = {{ groups | tojson }}
+    let text = {{text | tojson }}
+    let featureImportances = {{feature_importances | tojson}}
+
+
+     groups.map((group, i) => displayText(featureImportances['title']['tokens'],
+         featureImportances['title']['attributions'][i], "title-" + group.id_ + "-viz",  {{prediction_color | tojson}},
+        "#A9A9A9"))
+
+    groups.map((group, i) => displayText(featureImportances['abstract']['tokens'],
+        featureImportances['abstract']['attributions'][i], "abstract-" + group.id_ + "-viz",  {{prediction_color | tojson}},
+        "#A9A9A9"))
+</script>
+
+{% endblock %}
+{% endblock content %}

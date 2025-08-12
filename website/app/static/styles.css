@@ -1,0 +1,23 @@
+.broad_synthesis_id-color {;
+    background-color: #e60049;
+}
+
+.excluded_id-color {;
+    background-color: #0bb4ff;
+}
+
+.primary_rct_id-color {;
+    background-color: #50e991;
+}
+
+.primary_not_rct_id-color {;
+    background-color: #9b19f5;
+}
+
+.systematic_review_id-color {;
+    background-color: #ffa300;
+}
+
+.text-dark-emphasis  a {
+        color: white;
+}

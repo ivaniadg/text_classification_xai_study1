@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mt-3">
+    <div class="col">
+        <p class="lead">This article was classified as <span class="fw-bold">{{prediction}}</span>.
+            The system has highlighted the words that are more important for the classification.
+            According to the model, these words are the most important to label this document as <span class="fw-bold">{{prediction}}</span>.</p>
+            <h5 id="title-{{ class_.id_ }}-viz"></h5>
+                <p id="abstract-{{ class_.id_ }}-viz"></p>
+    </div>
+</div>
+{% block javascript %}
+<script>
+
+    let class_ = {{ class_ | tojson }}
+    let text = {{text | tojson }}
+    let featureImportances = {{feature_importances | tojson}}
+
+    displayText(featureImportances['title']['tokens'], featureImportances['title']['attributions'], "title-" + class_.id_ + "-viz", class_.color,
+        "#A9A9A9")
+
+    displayText(featureImportances['abstract']['tokens'], featureImportances['abstract']['attributions'], "abstract-" + class_.id_ + "-viz", class_.color,
+        "#A9A9A9")
+</script>
+
+{% endblock %}
+{% endblock content %}

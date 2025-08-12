@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+<head><title>Aligning AI Explanations with User Needs: A Qualitative Study of XAI
+    Methods</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
+            integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK"
+            crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <h2>Annexes</h2>
+    </div>
+    <div class="row mt-4">
+        <div class="col">
+            <h3><strong> A </strong>Study Protocol</h3>
+            In the following we present the questions that users answered in each of the study phases
+            <div class='my-4' id='experimental_design'>
+                <img alt='Experimental design' class="img-fluid" src="{{ url_for('static', filename='figures/experimental_design.png') }}"/>
+                <p class='caption'>
+                    <span class='id'>Fig. A.1: </span>
+                    <span class='content'>The study had four phases. The interviews were non-structured.</span>
+                </p>
+
+            </div>
+            <div class="my-2">
+                <h4>1 User Characteristics and previous experience</h4>
+                <ul>
+
+                    <li>Age</li>
+                    <li>What is your healthcare background? How long have you been working? Do you have an
+                        specialisation?
+                    </li>
+                    <li>Do you have experience creating systematic reviews? Have you written papers in the healthcare
+                        domain?
+                    </li>
+                    <li>Do you have any experience working with Machine Learning or AI models? Have you programmed
+                        simple or
+                        complex models?
+                    </li>
+                    <li>Do you have experience working with visualizations, charts, etc? Do you usually work with
+                        visualizations?
+                    </li>
+                </ul>
+            </div>
+            <div class="my-2">
+                <h4>2 Learning and comparing</h4>
+                <ul>
+
+                    <li><strong>Understanding</strong> Do you think this explanation is difficult to understand?</li>
+                    <li><strong>Sufficiency/Necessity</strong> Can you decide with the information that the explanation
+                        provides
+                        the paper type, or you would like to have more information?
+                    </li>
+                    <li><strong>Usefulness</strong> Do you find the explanation useful in this case?</li>
+                </ul>
+            </div>
+            <div class="my-2">
+                <h4>3 Decision-making</h4>
+                <ul>
+                    <li><strong>Confidence</strong> Can you make a decision?</li>
+                </ul>
+            </div>
+            <div class="my-2">
+                <h4>4 Final thoughts</h4>
+                <ul>
+                    <li>What explanation do you prefer?</li>
+                    <li>Why do you prefer this explanation? (with respect to the other explanations)</li>
+                    <li>What characteristics of this explanation make it easier to work with?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col">
+            <h3>B Model performance</h3>
+            <div id="tab:model_performance">
+                <table class="table table-striped" style="width: auto">
+                    <caption>Model performance per class</caption>
+                    <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>F1-score</th>
+                        <th>Sample count in DB</th>
+                    </tr>
+                    </thead>
+                    <tbody class="table-group-divider">
+
+                    <tr>
+                        <td>systematic-review</td>
+                        <td><span
+                                class="math inline">0.966</span></td>
+                        <td><span
+                                class="math inline">293,887</span></td>
+                    </tr>
+                    <tr>
+                        <td>broad-synthesis</td>
+                        <td><span
+                                class="math inline">0.014</span></td>
+                        <td><span
+                                class="math inline">6,146</span></td>
+                    </tr>
+                    <tr>
+                        <td>primary-rct</td>
+                        <td><span
+                                class="math inline">0.937</span></td>
+                        <td><span
+                                class="math inline">56,99</span></td>
+                    </tr>
+                    <tr>
+                        <td>primary-not-rct</td>
+                        <td><span
+                                class="math inline">0.897</span></td>
+                        <td><span
+                                class="math inline">48,151</span></td>
+                    </tr>
+                    <tr>
+                        <td>excluded</td>
+                        <td><span
+                                class="math inline">0.051</span></td>
+                        <td><span
+                                class="math inline">21,524</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col">
+            <h3>C Learning and Comparison conditions</h3>
+            <table class="table table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Paper ID</th>
+                    <th scope="col">Label</th>
+                    <th scope="col">Prediction</th>
+                    <th scope="col">Modality</th>
+                    <th scope="col">Visual Format</th>
+                    <th scope="col">XAI Method</th>
+                    <th scope="col">Feature Importance</th>
+                    <th scope="col">Context</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                <tr>
+                    <th scope="row">1A</th>
+                    <td>182</td>
+                    <td>broad-synthesis</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">1B</th>
+                    <td>182</td>
+                    <td>broad-synthesis</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X/Y?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">1C</th>
+                    <td>182</td>
+                    <td>broad-synthesis</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why/why not does the system predict X/Y?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">2C</th>
+                    <td>182</td>
+                    <td>broad-synthesis</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>Integrated Gradients</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">2D</th>
+                    <td>182</td>
+                    <td>broad-synthesis</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">2A</th>
+                    <td>33</td>
+                    <td>primary-rct</td>
+                    <td>primary-rct</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>Integrated Gradients</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">2B</th>
+                    <td>33</td>
+                    <td>primary-rct</td>
+                    <td>primary-rct</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">3A</th>
+                    <td>78</td>
+                    <td>primary-not-rct</td>
+                    <td>primary-rct</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">3B</th>
+                    <td>78</td>
+                    <td>primary-not-rct</td>
+                    <td>primary-rct</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>SHAP</td>
+                    <td>With</td>
+                    <td>Without</td>
+                </tr>
+                <tr>
+                    <th scope="row">4A</th>
+                    <td>18</td>
+                    <td>systematic-review</td>
+                    <td>systematic-review</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>Without</td>
+                    <td>With</td>
+                </tr>
+                <tr>
+                    <th scope="row">4B</th>
+                    <td>18</td>
+                    <td>systematic-review</td>
+                    <td>systematic-review</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>SHAP</td>
+                    <td>With</td>
+                    <td>With</td>
+                </tr>
+                <tr>
+                    <th scope="row">5A</th>
+                    <td>40</td>
+                    <td>systematic-review</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>How did they system make a decision?</td>
+                    <td>Network Activations</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">5B</th>
+                    <td>40</td>
+                    <td>systematic-review</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X/Y?</td>
+                    <td>Integrated Gradients</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">5C</th>
+                    <td>40</td>
+                    <td>systematic-review</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why/why not does the system predict X/Y?</td>
+                    <td>Integrated Gradients</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <div class="row mt-4">
+        <div class="col">
+            <h3>D Decision-Making conditions</h3>
+            <table class="table table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Paper ID</th>
+                    <th scope="col">Label</th>
+                    <th scope="col">Prediction</th>
+                    <th scope="col">Modality</th>
+                    <th scope="col">Visual Format</th>
+                    <th scope="col">XAI Method</th>
+                    <th scope="col">Feature Importance</th>
+                    <th scope="col">Context</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                <tr>
+                    <th scope="row">6A</th>
+                    <td>13739</td>
+                    <td>primary-rct</td>
+                    <td>systematic-review</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>SHAP</td>
+                    <td>With</td>
+                    <td>Without</td>
+                </tr>
+                <tr>
+                    <th scope="row">6B</th>
+                    <td>619</td>
+                    <td>systematic-review</td>
+                    <td>primary-not-rct</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X/Y?</td>
+                    <td>Integrated Gradients</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">6C</th>
+                    <td>3070</td>
+                    <td>systematic-review</td>
+                    <td>primary-rct</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>Integrated Gradients</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">6D</th>
+                    <td>269</td>
+                    <td>broad-synthesis</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why/why not does the system predict X/Y?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">6E</th>
+                    <td>2</td>
+                    <td>primary-not-rct</td>
+                    <td>primary-not-rct</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>SHAP</td>
+                    <td>With</td>
+                    <td>With</td>
+                </tr>
+                <tr>
+                    <th scope="row">6F</th>
+                    <td>242</td>
+                    <td>primary-not-rct</td>
+                    <td>primary-rct</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>Without</td>
+                    <td>Without</td>
+                </tr>
+                <tr>
+                    <th scope="row">6G</th>
+                    <td>62</td>
+                    <td>primary-rct</td>
+                    <td>primary-rct</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>Integrated Gradients</td>
+                    <td>With</td>
+                    <td>Without</td>
+                </tr>
+                <tr>
+                    <th scope="row">6H</th>
+                    <td>471</td>
+                    <td>systematic-review</td>
+                    <td>broad-synthesis</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">6I</th>
+                    <td>25</td>
+                    <td>systematic-review</td>
+                    <td>systematic-review</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>Without</td>
+                    <td>With</td>
+                </tr>
+                <tr>
+                    <th scope="row">6J</th>
+                    <td>731</td>
+                    <td>systematic-review</td>
+                    <td>primary-not-rct</td>
+                    <td>Visual</td>
+                    <td>Why does it predict X/Y?</td>
+                    <td>SHAP</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">6K</th>
+                    <td>18510</td>
+                    <td>primary-rct</td>
+                    <td>systematic-review</td>
+                    <td>Text</td>
+                    <td>-</td>
+                    <td>Integrated Gradients</td>
+                    <td>With</td>
+                    <td>With</td>
+                </tr>
+                <tr>
+                    <th scope="row">6L</th>
+                    <td>4</td>
+                    <td>excluded</td>
+                    <td>excluded</td>
+                    <td>Visual</td>
+                    <td>How did they system make a decision?</td>
+                    <td>Network Activations</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row">6M</th>
+                    <td>1</td>
+                    <td>excluded</td>
+                    <td>excluded</td>
+                    <td>Visual</td>
+                    <td>Why/why not does the system predict X/Y?</td>
+                    <td>Integrated Gradients</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

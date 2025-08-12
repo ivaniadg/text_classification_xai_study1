@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mt-3">
+    <div class="col">
+        <p class="lead">This article was classified as <span class="fw-bold">{{prediction}}</span>.
+        </p>
+        <p>
+            <button class="btn btn-outline-dark btn-sm" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#article-content"
+                    aria-expanded="true" aria-controls="article-content">
+                Toggle article
+            </button>
+        </p>
+        <div class="collapse show" id="article-content">
+            <h5>{{title}}</h5>
+            <p>{{abstract}}</p>
+
+        </div>
+        <div class="card">
+            <div class="card-body">
+            <p class="lead">
+                The system has provided the following explanation for its prediction:</p>
+
+            <p class="card-text">
+                {{explanation}}
+            </p>
+        </div>
+            </div>
+    </div>
+</div>
+{% endblock content %}
